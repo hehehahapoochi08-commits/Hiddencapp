@@ -1,0 +1,143 @@
+package com.example.hiddencapp.ui.adapters
+
+import android.view.LayoutInflater
+import android.view.ViewGroup
+import androidx.recyclerview.widget.DiffUtil
+import androidx.recyclerview.widget.ListAdapter
+import androidx.recyclerview.widget.RecyclerView
+import com.example.hiddencapp.R
+import com.example.hiddencapp.databinding.ItemCheckoutCartItemBinding
+import com.example.hiddencapp.ui.models.CartItem
+import com.bumptech.glide.Glide
+import com.bumptech.glide.load.engine.DiskCacheStrategy
+
+class CheckoutCartItemAdapter : ListAdapter<CartItem, CheckoutCartItemAdapter.CheckoutCartItemViewHolder>(CheckoutCartItemDiffCallback()) {
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): CheckoutCartItemViewHolder {
+        val binding = ItemCheckoutCartItemBinding.inflate(LayoutInflater.from(parent.context), parent, false)
+        return CheckoutCartItemViewHolder(binding)
+    }
+
+    override fun onBindViewHolder(holder: CheckoutCartItemViewHolder, position: Int) {
+        holder.bind(getItem(position))
+    }
+
+    inner class CheckoutCartItemViewHolder(private val binding: ItemCheckoutCartItemBinding) : RecyclerView.ViewHolder(binding.root) {
+        fun bind(cartItem: CartItem) {
+            binding.apply {
+                tvItemName.text = cartItem.name
+                tvItemDescription.text = cartItem.description
+                tvItemPrice.text = cartItem.price
+                tvQuantity.text = "x${cartItem.quantity}"
+                
+                // Calculate total price for this item
+                val price = cartItem.price.replace("₱", "").replace(",", "").toDoubleOrNull() ?: 0.0
+                val totalPrice = price * cartItem.quantity
+                tvTotalPrice.text = "₱${String.format("%.2f", totalPrice)}"
+                
+                // Load image from URL using Glide - supports raw base64 strings
+                if (cartItem.imageUrl.isNotEmpty() && cartItem.imageUrl.isNotBlank()) {
+                    try {
+                        var imageSource = cartItem.imageUrl.trim()
+                        
+                        // Convert raw base64 to data URI if needed
+                        if (!imageSource.startsWith("data:image/") && 
+                            !imageSource.startsWith("http://") && 
+                            !imageSource.startsWith("https://") &&
+                            isRawBase64String(imageSource)) {
+                            val imageType = detectImageType(imageSource)
+                            imageSource = "data:image/$imageType;base64,$imageSource"
+                        }
+                        
+                        Glide.with(binding.root.context)
+                            .load(imageSource)
+                            .placeholder(R.drawable.restaurant_placeholder)
+                            .error(R.drawable.restaurant_placeholder)
+                            .diskCacheStrategy(
+                                if (imageSource.startsWith("data:image/")) {
+                                    DiskCacheStrategy.NONE
+                                } else {
+                                    DiskCacheStrategy.ALL
+                                }
+                            )
+                            .centerCrop()
+                            .into(ivItemImage)
+                    } catch (e: Exception) {
+                        android.util.Log.e("CheckoutCartItemAdapter", "Error loading image: ${e.message}", e)
+                        ivItemImage.setImageResource(R.drawable.restaurant_placeholder)
+                    }
+                } else if (cartItem.imageRes != 0) {
+                    ivItemImage.setImageResource(cartItem.imageRes)
+                } else {
+                    ivItemImage.setImageResource(R.drawable.restaurant_placeholder)
+                }
+            }
+        }
+    }
+}
+
+class CheckoutCartItemDiffCallback : DiffUtil.ItemCallback<CartItem>() {
+    override fun areItemsTheSame(oldItem: CartItem, newItem: CartItem): Boolean {
+        return oldItem.name == newItem.name
+    }
+
+    override fun areContentsTheSame(oldItem: CartItem, newItem: CartItem): Boolean {
+        return oldItem == newItem
+    }
+}
+
+/**
+ * Helper functions for base64 image detection (top-level functions in same file)
+ */
+private fun isRawBase64String(str: String): Boolean {
+    if (str.isEmpty()) return false
+    if (str.startsWith("data:image/")) return false
+    if (str.startsWith("http://") || str.startsWith("https://")) return false
+    if (str.startsWith("/") || (str.contains(".") && str.contains("/") && 
+        (str.endsWith(".jpg") || str.endsWith(".png") || str.endsWith(".jpeg") || 
+         str.endsWith(".gif") || str.endsWith(".webp")))) {
+        return false
+    }
+    if (str.length < 50) return false
+    val base64Regex = "^[A-Za-z0-9+/=]+$".toRegex()
+    return base64Regex.matches(str) && str.length >= 50
+}
+
+private fun detectImageType(base64String: String): String {
+    try {
+        val decoded = android.util.Base64.decode(base64String, android.util.Base64.DEFAULT)
+        if (decoded.size < 4) return "jpeg"
+        
+        // Check PNG signature
+        if (decoded[0] == 0x89.toByte() && decoded[1] == 0x50.toByte() && 
+            decoded[2] == 0x4E.toByte() && decoded[3] == 0x47.toByte()) {
+            return "png"
+        }
+        
+        // Check JPEG signature
+        if (decoded[0] == 0xFF.toByte() && decoded[1] == 0xD8.toByte() && 
+            decoded[2] == 0xFF.toByte()) {
+            return "jpeg"
+        }
+        
+        // Check GIF signature
+        if (decoded[0] == 0x47.toByte() && decoded[1] == 0x49.toByte() && 
+            decoded[2] == 0x46.toByte() && decoded[3] == 0x38.toByte()) {
+            return "gif"
+        }
+        
+        // Check WebP signature
+        if (decoded.size >= 12 && decoded[0] == 0x52.toByte() && decoded[1] == 0x49.toByte() &&
+            decoded[2] == 0x46.toByte() && decoded[3] == 0x46.toByte()) {
+            if (decoded[8] == 0x57.toByte() && decoded[9] == 0x45.toByte() &&
+                decoded[10] == 0x42.toByte() && decoded[11] == 0x50.toByte()) {
+                return "webp"
+            }
+        }
+    } catch (e: Exception) {
+        android.util.Log.w("CheckoutCartItemAdapter", "Error detecting image type: ${e.message}")
+    }
+    return "jpeg"
+}
+
+

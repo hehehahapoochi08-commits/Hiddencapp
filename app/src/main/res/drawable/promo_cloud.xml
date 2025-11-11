@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="60dp"
+    android:height="40dp"
+    android:viewportWidth="60"
+    android:viewportHeight="40">
+    
+    <!-- White cloud shape with black outline -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#000000"
+        android:strokeWidth="2.5"
+        android:pathData="M15,20 Q10,15 5,20 Q5,25 10,25 L20,25 Q25,30 30,25 Q35,20 40,20 Q45,20 50,25 Q50,20 45,15 Q40,10 35,10 Q30,5 25,10 Q20,5 15,10 Q10,10 5,15 Z" />
+</vector>
+
+

@@ -1,0 +1,524 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/promoCard"
+    android:layout_width="260dp"
+    android:layout_height="wrap_content"
+    android:layout_margin="8dp"
+    app:cardCornerRadius="20dp"
+    app:cardElevation="8dp"
+    app:cardBackgroundColor="@color/white"
+    android:foreground="?android:attr/selectableItemBackground"
+    android:clickable="true"
+    android:focusable="true"
+    android:stateListAnimator="@null">
+
+    <!-- Regular Promo Layout -->
+    <LinearLayout
+        android:id="@+id/regularPromoLayout"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <!-- Promo Badge/Type at Top -->
+        <com.google.android.material.chip.Chip
+            android:id="@+id/promoType"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Promo Type"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            android:textColor="@color/white"
+            app:chipBackgroundColor="@color/primary"
+            app:chipCornerRadius="12dp"
+            app:chipMinHeight="32dp"
+            android:layout_marginBottom="16dp" />
+
+        <!-- Promo Details Row -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="12dp"
+            android:gravity="center_vertical">
+
+            <!-- Discount Value -->
+            <TextView
+                android:id="@+id/promoDiscount"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="₱0 OFF"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                android:textColor="@color/primary"
+                android:gravity="start|center_vertical" />
+
+            <!-- Valid Until -->
+            <TextView
+                android:id="@+id/promoValidUntil"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Valid until"
+                android:textSize="11sp"
+                android:textColor="@color/text_hint"
+                android:maxLines="1"
+                android:ellipsize="end" />
+        </LinearLayout>
+
+    </LinearLayout>
+
+    <!-- Free Delivery Special Layout - Ultra Modern & Informative Design -->
+    <FrameLayout
+        android:id="@+id/freeDeliveryLayout"
+        android:layout_width="match_parent"
+        android:layout_height="140dp"
+        android:background="@drawable/promo_free_delivery_gradient"
+        android:visibility="gone"
+        android:padding="18dp"
+        android:clipToPadding="false">
+
+        <!-- Pattern overlay for texture -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/promo_pattern_overlay"
+            android:alpha="0.3" />
+
+        <!-- Multiple decorative circles for depth -->
+        <View
+            android:layout_width="130dp"
+            android:layout_height="130dp"
+            android:background="@drawable/promo_circle_decorative"
+            android:layout_gravity="top|end"
+            android:layout_marginTop="-25dp"
+            android:layout_marginEnd="-25dp"
+            android:alpha="0.35"
+            android:elevation="1dp" />
+
+        <View
+            android:layout_width="90dp"
+            android:layout_height="90dp"
+            android:background="@drawable/promo_circle_decorative"
+            android:layout_gravity="bottom|start"
+            android:layout_marginBottom="-20dp"
+            android:layout_marginStart="-20dp"
+            android:alpha="0.25"
+            android:elevation="1dp" />
+
+        <View
+            android:layout_width="70dp"
+            android:layout_height="70dp"
+            android:background="@drawable/promo_circle_decorative"
+            android:layout_gravity="center|end"
+            android:layout_marginEnd="15dp"
+            android:alpha="0.2"
+            android:elevation="1dp" />
+
+        <!-- Glow effect -->
+        <View
+            android:layout_width="110dp"
+            android:layout_height="110dp"
+            android:background="@drawable/promo_glow_effect"
+            android:layout_gravity="center"
+            android:alpha="0.5"
+            android:elevation="0dp" />
+
+        <!-- Main content container -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:elevation="10dp">
+
+            <!-- Top section: Badge and info -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="4dp">
+
+                <!-- Truck icon and badge with enhanced styling -->
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:background="@drawable/promo_badge_modern"
+                    android:paddingStart="8dp"
+                    android:paddingEnd="8dp"
+                    android:paddingTop="4dp"
+                    android:paddingBottom="4dp"
+                    android:elevation="5dp">
+
+                    <ImageView
+                        android:id="@+id/truckIcon"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:src="@drawable/promo_truck_icon"
+                        android:layout_marginEnd="5dp"
+                        android:tint="#4CAF50" />
+
+                    <TextView
+                        android:id="@+id/freeDeliveryBadge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="FREE DELIVERY"
+                        android:textSize="8.5sp"
+                        android:textStyle="bold"
+                        android:textColor="#4CAF50"
+                        android:fontFamily="sans-serif-black"
+                        android:letterSpacing="0.1" />
+
+                </LinearLayout>
+
+                <!-- Spacer to push info icon to the right -->
+                <Space
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1" />
+
+                <!-- Info indicator -->
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:src="@drawable/ic_info_icon"
+                    android:tint="#E8F5E9"
+                    android:alpha="0.9"
+                    android:padding="2dp" />
+
+            </LinearLayout>
+
+            <!-- Main text with enhanced styling - Two rows centered -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:gravity="center"
+                android:layout_marginTop="-4dp"
+                android:layout_marginBottom="6dp">
+
+                <TextView
+                    android:id="@+id/freeDeliveryText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="FREE"
+                    android:textSize="17sp"
+                    android:textStyle="bold"
+                    android:textColor="@android:color/white"
+                    android:fontFamily="sans-serif-black"
+                    android:letterSpacing="0.08"
+                    android:shadowColor="#000000"
+                    android:shadowDx="0"
+                    android:shadowDy="3"
+                    android:shadowRadius="8"
+                    android:gravity="center" />
+
+                <TextView
+                    android:id="@+id/freeDeliveryTextSecond"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="DELIVERY"
+                    android:textSize="17sp"
+                    android:textStyle="bold"
+                    android:textColor="@android:color/white"
+                    android:fontFamily="sans-serif-black"
+                    android:letterSpacing="0.08"
+                    android:shadowColor="#000000"
+                    android:shadowDx="0"
+                    android:shadowDy="3"
+                    android:shadowRadius="8"
+                    android:gravity="center" />
+
+            </LinearLayout>
+
+            <!-- Bottom section: Valid until and check icon -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:background="@drawable/promo_info_badge"
+                android:paddingStart="8dp"
+                android:paddingEnd="8dp"
+                android:paddingTop="4dp"
+                android:paddingBottom="4dp"
+                android:elevation="3dp">
+
+                <ImageView
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:src="@drawable/ic_check_circle"
+                    android:layout_marginEnd="5dp"
+                    android:tint="#4CAF50"
+                    android:alpha="0.9" />
+
+                <TextView
+                    android:id="@+id/freeDeliveryValidUntil"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Until 3:00 PM"
+                    android:textSize="10.5sp"
+                    android:textColor="#1976D2"
+                    android:fontFamily="sans-serif-medium"
+                    android:letterSpacing="0.03"
+                    android:textStyle="bold" />
+
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </FrameLayout>
+
+    <!-- Buy 1 Get 1 Modern Style Layout - Ultra Modern & Informative Design -->
+    <FrameLayout
+        android:id="@+id/buy1get1Layout"
+        android:layout_width="match_parent"
+        android:layout_height="140dp"
+        android:background="@drawable/promo_buy1get1_gradient"
+        android:visibility="gone"
+        android:padding="18dp"
+        android:clipToPadding="false">
+
+        <!-- Pattern overlay for texture -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/promo_pattern_overlay"
+            android:alpha="0.3" />
+
+        <!-- Multiple decorative circles for depth -->
+        <View
+            android:layout_width="130dp"
+            android:layout_height="130dp"
+            android:background="@drawable/promo_circle_decorative"
+            android:layout_gravity="top|end"
+            android:layout_marginTop="-25dp"
+            android:layout_marginEnd="-25dp"
+            android:alpha="0.35"
+            android:elevation="1dp" />
+
+        <View
+            android:layout_width="90dp"
+            android:layout_height="90dp"
+            android:background="@drawable/promo_circle_decorative"
+            android:layout_gravity="bottom|start"
+            android:layout_marginBottom="-20dp"
+            android:layout_marginStart="-20dp"
+            android:alpha="0.25"
+            android:elevation="1dp" />
+
+        <View
+            android:layout_width="70dp"
+            android:layout_height="70dp"
+            android:background="@drawable/promo_circle_decorative"
+            android:layout_gravity="center|start"
+            android:layout_marginStart="15dp"
+            android:alpha="0.2"
+            android:elevation="1dp" />
+
+        <!-- Glow effect -->
+        <View
+            android:layout_width="110dp"
+            android:layout_height="110dp"
+            android:background="@drawable/promo_glow_effect"
+            android:layout_gravity="center"
+            android:alpha="0.5"
+            android:elevation="0dp" />
+
+        <!-- Main content container -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:orientation="vertical"
+            android:gravity="center"
+            android:elevation="10dp">
+
+            <!-- Top section: Badge and info -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="6dp">
+
+                <!-- Badge at top with enhanced styling -->
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:background="@drawable/promo_badge_modern"
+                    android:paddingStart="10dp"
+                    android:paddingEnd="10dp"
+                    android:paddingTop="6dp"
+                    android:paddingBottom="6dp"
+                    android:elevation="5dp">
+
+                    <ImageView
+                        android:layout_width="12dp"
+                        android:layout_height="12dp"
+                        android:src="@drawable/promo_sparkle"
+                        android:layout_marginEnd="4dp"
+                        android:tint="#FF6B35"
+                        android:alpha="0.9" />
+
+                    <TextView
+                        android:id="@+id/promoBadge"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="SPECIAL OFFER"
+                        android:textSize="9sp"
+                        android:textStyle="bold"
+                        android:textColor="#FF6B35"
+                        android:fontFamily="sans-serif-black"
+                        android:letterSpacing="0.12" />
+
+                </LinearLayout>
+
+                <!-- Spacer to push info icon to the right -->
+                <Space
+                    android:layout_width="0dp"
+                    android:layout_height="1dp"
+                    android:layout_weight="1" />
+
+                <!-- Info indicator -->
+                <ImageView
+                    android:layout_width="18dp"
+                    android:layout_height="18dp"
+                    android:src="@drawable/ic_info_icon"
+                    android:tint="#FFF3E0"
+                    android:alpha="0.9"
+                    android:padding="2dp" />
+
+            </LinearLayout>
+
+            <!-- Main text container with enhanced styling - BUY 1 TAKE 1 -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:gravity="center_vertical"
+                android:layout_marginBottom="4dp">
+
+                <!-- BUY text -->
+                <TextView
+                    android:id="@+id/buyText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="BUY"
+                    android:textSize="22sp"
+                    android:textStyle="bold"
+                    android:textColor="@android:color/white"
+                    android:fontFamily="sans-serif-black"
+                    android:letterSpacing="0.1"
+                    android:shadowColor="#000000"
+                    android:shadowDx="0"
+                    android:shadowDy="4"
+                    android:shadowRadius="10"
+                    android:layout_marginEnd="4dp" />
+
+                <!-- Large "1" with enhanced shadow -->
+                <TextView
+                    android:id="@+id/numberOne"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="1"
+                    android:textSize="32sp"
+                    android:textStyle="bold"
+                    android:textColor="@android:color/white"
+                    android:fontFamily="sans-serif-black"
+                    android:shadowColor="#000000"
+                    android:shadowDx="0"
+                    android:shadowDy="5"
+                    android:shadowRadius="12"
+                    android:layout_marginStart="2dp"
+                    android:layout_marginEnd="4dp" />
+
+                <!-- TAKE text -->
+                <TextView
+                    android:id="@+id/takeText"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="TAKE"
+                    android:textSize="22sp"
+                    android:textStyle="bold"
+                    android:textColor="@android:color/white"
+                    android:fontFamily="sans-serif-black"
+                    android:letterSpacing="0.1"
+                    android:shadowColor="#000000"
+                    android:shadowDx="0"
+                    android:shadowDy="4"
+                    android:shadowRadius="10"
+                    android:layout_marginEnd="4dp" />
+
+                <!-- Second "1" -->
+                <TextView
+                    android:id="@+id/numberOneSecond"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="1"
+                    android:textSize="32sp"
+                    android:textStyle="bold"
+                    android:textColor="@android:color/white"
+                    android:fontFamily="sans-serif-black"
+                    android:shadowColor="#000000"
+                    android:shadowDx="0"
+                    android:shadowDy="5"
+                    android:shadowRadius="12" />
+
+            </LinearLayout>
+
+            <!-- FREE badge with modern glassmorphism effect and info -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                app:cardBackgroundColor="#FFFFFF"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="7dp"
+                app:strokeWidth="2dp"
+                app:strokeColor="#FF6B35">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:gravity="center_vertical"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:paddingTop="6dp"
+                    android:paddingBottom="6dp">
+
+                    <ImageView
+                        android:layout_width="12dp"
+                        android:layout_height="12dp"
+                        android:src="@drawable/promo_sparkle"
+                        android:layout_marginEnd="5dp"
+                        android:tint="#FF6B35"
+                        android:alpha="0.9" />
+
+                    <TextView
+                        android:id="@+id/freeText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="FREE"
+                        android:textSize="15sp"
+                        android:textStyle="bold"
+                        android:textColor="#FF6B35"
+                        android:fontFamily="sans-serif-black"
+                        android:letterSpacing="0.1" />
+
+                </LinearLayout>
+
+            </androidx.cardview.widget.CardView>
+
+        </LinearLayout>
+
+    </FrameLayout>
+
+</androidx.cardview.widget.CardView>

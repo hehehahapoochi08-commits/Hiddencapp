@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Radial gradient background with orange and yellow rays -->
+    <item>
+        <shape android:shape="rectangle">
+            <gradient
+                android:type="radial"
+                android:centerX="0.5"
+                android:centerY="0.5"
+                android:gradientRadius="100%"
+                android:startColor="#FFFF6B00"
+                android:centerColor="#FFFFA500"
+                android:endColor="#FFFFD700" />
+        </shape>
+    </item>
+</layer-list>
+
+

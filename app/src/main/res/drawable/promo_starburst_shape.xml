@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="180dp"
+    android:height="180dp"
+    android:viewportWidth="180"
+    android:viewportHeight="180">
+    
+    <!-- Jagged starburst shape - white fill with black stroke -->
+    <!-- Main star shape with jagged points -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#000000"
+        android:strokeWidth="3"
+        android:pathData="M90,10 L100,50 L140,50 L110,75 L125,115 L90,95 L55,115 L70,75 L40,50 L80,50 Z" />
+    
+    <!-- Additional jagged points for comic effect -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#000000"
+        android:strokeWidth="3"
+        android:pathData="M90,5 L95,45 L135,45 L105,70 L120,110 L90,90 L60,110 L75,70 L45,45 L85,45 Z" />
+    
+    <path
+        android:fillColor="#FFFFFF"
+        android:strokeColor="#000000"
+        android:strokeWidth="3"
+        android:pathData="M90,15 L105,55 L145,55 L115,80 L130,120 L90,100 L50,120 L65,80 L35,55 L75,55 Z" />
+</vector>
+

@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Firebase Database Test"
+        android:textSize="24sp"
+        android:textStyle="bold"
+        android:gravity="center"
+        android:layout_marginBottom="24dp" />
+
+    <Button
+        android:id="@+id/btnTestUser"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Test User Operations"
+        android:layout_marginBottom="16dp" />
+
+    <Button
+        android:id="@+id/btnTestMenu"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="View Menu (Read Only)"
+        android:layout_marginBottom="16dp" />
+
+    <Button
+        android:id="@+id/btnTestOrder"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Test Order Operations"
+        android:layout_marginBottom="16dp" />
+
+    <Button
+        android:id="@+id/btnTestListeners"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Test Real-time Listeners"
+        android:layout_marginBottom="24dp" />
+
+    <TextView
+        android:id="@+id/tvTestResults"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="@android:color/white"
+        android:padding="16dp"
+        android:text="Test results will appear here..."
+        android:textSize="14sp" />
+
+</LinearLayout>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

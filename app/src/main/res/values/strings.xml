@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">Hiddencapp</string>
+    
+    <!-- Facebook App ID - Replace with your actual Facebook App ID -->
+    <string name="facebook_app_id">1234567890123456</string>
+    <string name="facebook_client_token">your_facebook_client_token_here</string>
+    <string name="fb_login_protocol_scheme">fb1234567890123456</string>
+    
+    <!-- Google Sign-In -->
+    <string name="default_web_client_id">YOUR_GOOGLE_WEB_CLIENT_ID</string>
+    
+    <!-- Navigation Drawer -->
+    <string name="navigation_drawer_open">Open navigation drawer</string>
+    <string name="navigation_drawer_close">Close navigation drawer</string>
+</resources>

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/navigation_home">
+
+    <fragment
+        android:id="@+id/navigation_home"
+        android:name="com.example.hiddencapp.ui.fragments.HomeFragment"
+        android:label="Home"
+        tools:layout="@layout/fragment_home" />
+
+    <fragment
+        android:id="@+id/navigation_menu"
+        android:name="com.example.hiddencapp.ui.fragments.MenuFragment"
+        android:label="Menu"
+        tools:layout="@layout/fragment_menu" />
+
+    <fragment
+        android:id="@+id/navigation_cart"
+        android:name="com.example.hiddencapp.ui.fragments.CartFragment"
+        android:label="Cart"
+        tools:layout="@layout/fragment_cart" />
+
+    <fragment
+        android:id="@+id/navigation_orders"
+        android:name="com.example.hiddencapp.ui.fragments.OrdersFragment"
+        android:label="Orders"
+        tools:layout="@layout/fragment_orders" />
+
+    <fragment
+        android:id="@+id/navigation_profile"
+        android:name="com.example.hiddencapp.ui.fragments.ProfileFragment"
+        android:label="Profile"
+        tools:layout="@layout/fragment_profile" />
+
+    <!-- Authentication Fragments -->
+    <fragment
+        android:id="@+id/navigation_login"
+        android:name="com.example.hiddencapp.ui.fragments.LoginFragment"
+        android:label="Login"
+        tools:layout="@layout/fragment_login" />
+
+    <fragment
+        android:id="@+id/navigation_signup"
+        android:name="com.example.hiddencapp.ui.fragments.SignupFragment"
+        android:label="Signup"
+        tools:layout="@layout/fragment_signup" />
+
+    <!-- Admin Fragments -->
+    <fragment
+        android:id="@+id/navigation_admin_dashboard"
+        android:name="com.example.hiddencapp.ui.fragments.AdminDashboardFragment"
+        android:label="Admin Dashboard"
+        tools:layout="@layout/fragment_admin_dashboard" />
+
+    <fragment
+        android:id="@+id/navigation_menu_management"
+        android:name="com.example.hiddencapp.ui.fragments.MenuManagementFragment"
+        android:label="Menu Management"
+        tools:layout="@layout/fragment_menu_management" />
+
+    <fragment
+        android:id="@+id/navigation_order_management"
+        android:name="com.example.hiddencapp.ui.fragments.OrderManagementFragment"
+        android:label="Order Management"
+        tools:layout="@layout/fragment_order_management" />
+
+</navigation>
+
+
+
+
+
+
+
+
+
+
+

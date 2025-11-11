@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "141674594451",
+    "firebase_url": "https://fos-restaurant-system-default-rtdb.asia-southeast1.firebasedatabase.app",
+    "project_id": "fos-restaurant-system",
+    "storage_bucket": "fos-restaurant-system.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:141674594451:android:45513299f1d8a2e69d8d66",
+        "android_client_info": {
+          "package_name": "com.example.hiddencapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyBIzq1psSOeGIrgTrr5viBsYdZ4Dgl6ypY"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

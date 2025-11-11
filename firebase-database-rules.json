@@ -1,0 +1,317 @@
+  {
+    "rules": {
+      "user": {
+        "$uid": {
+          ".read": "auth != null && (auth.uid == $uid || root.child('user').child(auth.uid).child('role').val() == 'admin')",
+          ".write": "auth != null && (auth.uid == $uid || root.child('user').child(auth.uid).child('role').val() == 'admin')"
+        }
+      },
+      "users": {
+        "$uid": {
+          ".read": "auth != null && (auth.uid == $uid || root.child('user').child(auth.uid).child('role').val() == 'admin')",
+          ".write": "auth != null && (auth.uid == $uid || root.child('user').child(auth.uid).child('role').val() == 'admin')"
+        }
+      },
+      "user_cart": {
+        "$uid": {
+          ".read": "auth != null && (auth.uid == $uid || root.child('user').child(auth.uid).child('role').val() == 'admin')",
+          ".write": "auth != null && (auth.uid == $uid || root.child('user').child(auth.uid).child('role').val() == 'admin')",
+          "$itemName": {
+            ".read": "auth != null && (auth.uid == $uid || root.child('user').child(auth.uid).child('role').val() == 'admin')",
+            ".write": "auth != null && (auth.uid == $uid || root.child('user').child(auth.uid).child('role').val() == 'admin')"
+          }
+        }
+      },
+      "user_order": {
+        "$uid": {
+          ".read": "auth != null && (auth.uid == $uid || root.child('user').child(auth.uid).child('role').val() == 'admin' || root.child('user').child(auth.uid).child('role').val() == 'rider')",
+          ".write": "auth != null && (auth.uid == $uid || root.child('user').child(auth.uid).child('role').val() == 'admin' || root.child('user').child(auth.uid).child('role').val() == 'rider')",
+          "$orderId": {
+            ".read": "auth != null && (auth.uid == $uid || root.child('user').child(auth.uid).child('role').val() == 'admin' || root.child('user').child(auth.uid).child('role').val() == 'rider')",
+            ".write": "auth != null && (auth.uid == $uid || root.child('user').child(auth.uid).child('role').val() == 'admin' || root.child('user').child(auth.uid).child('role').val() == 'rider')"
+          }
+        }
+      },
+      "user_orders": {
+        "$uid": {
+          ".read": "auth != null && (auth.uid == $uid || root.child('user').child(auth.uid).child('role').val() == 'admin' || root.child('user').child(auth.uid).child('role').val() == 'rider')",
+          ".write": "auth != null && (auth.uid == $uid || root.child('user').child(auth.uid).child('role').val() == 'admin' || root.child('user').child(auth.uid).child('role').val() == 'rider')",
+          "$orderId": {
+            ".read": "auth != null && (auth.uid == $uid || root.child('user').child(auth.uid).child('role').val() == 'admin' || root.child('user').child(auth.uid).child('role').val() == 'rider')",
+            ".write": "auth != null && (auth.uid == $uid || root.child('user').child(auth.uid).child('role').val() == 'admin' || root.child('user').child(auth.uid).child('role').val() == 'rider')"
+          }
+        }
+      },
+      "email_verifications": {
+        "$email": {
+          ".read": "auth != null",
+          ".write": "auth != null",
+          ".indexOn": ["email", "expiresAt"]
+        }
+      },
+      "menu_recipe": {
+        ".read": "auth != null",
+        ".write": "auth != null && (root.child('user').child(auth.uid).child('role').val() == 'admin' || root.child('user').child(auth.uid).child('role').val() == 'cook')",
+        "$recipeId": {
+          ".read": "auth != null",
+          ".write": "auth != null && (root.child('user').child(auth.uid).child('role').val() == 'admin' || root.child('user').child(auth.uid).child('role').val() == 'cook')"
+        }
+      },
+      "menu_category": {
+        ".read": true,
+        ".write": "auth != null && root.child('user').child(auth.uid).child('role').val() == 'admin'",
+        "$categoryId": {
+          ".read": true,
+          ".write": "auth != null && root.child('user').child(auth.uid).child('role').val() == 'admin'"
+        }
+      },
+      "menu_item": {
+        ".read": true,
+        ".write": "auth != null && (root.child('user').child(auth.uid).child('role').val() == 'admin' || root.child('user').child(auth.uid).child('role').val() == 'cook')",
+        "$itemId": {
+          ".read": true,
+          ".write": "auth != null && (root.child('user').child(auth.uid).child('role').val() == 'admin' || root.child('user').child(auth.uid).child('role').val() == 'cook')"
+        }
+      },
+      "order": {
+        ".read": "auth != null",
+        ".write": "auth != null",
+        "$orderId": {
+          ".read": "auth != null && (data.child('customerId').val() == auth.uid || root.child('user').child(auth.uid).child('role').val() == 'admin' || root.child('user').child(auth.uid).child('role').val() == 'rider')",
+          ".write": "auth != null && (data.child('customerId').val() == auth.uid || root.child('user').child(auth.uid).child('role').val() == 'admin' || (root.child('user').child(auth.uid).child('role').val() == 'rider' && newData.child('riderId').val() == auth.uid))"
+        }
+      },
+      "orders": {
+        "$orderId": {
+          ".read": "auth != null",
+          ".write": "auth != null"
+        }
+      },
+      "job_posting": {
+        ".read": true,
+        ".write": "auth != null && root.child('user').child(auth.uid).child('role').val() == 'admin'",
+        "$jobId": {
+          ".read": true,
+          ".write": "auth != null && root.child('user').child(auth.uid).child('role').val() == 'admin'"
+        }
+      },
+      "job_application": {
+        ".read": "auth != null && root.child('user').child(auth.uid).child('role').val() == 'admin'",
+        ".write": true,
+        "$applicationId": {
+          ".read": "auth != null && root.child('user').child(auth.uid).child('role').val() == 'admin'",
+          ".write": true
+        }
+      },
+      "order_item": {
+        "$itemId": {
+          ".read": "auth != null",
+          ".write": "auth != null"
+        }
+      },
+      "activity_log": {
+        "$logId": {
+          ".read": "auth != null && root.child('user').child(auth.uid).child('role').val() == 'admin'",
+          ".write": "auth != null && root.child('user').child(auth.uid).child('role').val() == 'admin'"
+        }
+      },
+      "attendance": {
+        "$attendanceId": {
+          ".read": "auth != null",
+          ".write": "auth != null && (root.child('user').child(auth.uid).child('role').val() == 'admin' || root.child('user').child(auth.uid).child('role').val() == 'cook' || root.child('user').child(auth.uid).child('role').val() == 'waiter' || root.child('user').child(auth.uid).child('role').val() == 'cashier' || root.child('user').child(auth.uid).child('role').val() == 'rider')"
+        }
+      },
+      "chat_message": {
+        "$messageId": {
+          ".read": "auth != null",
+          ".write": "auth != null"
+        }
+      },
+      "contact_message": {
+        "$messageId": {
+          ".read": "auth != null",
+          ".write": "auth != null"
+        }
+      },
+      "feedback": {
+        "$feedbackId": {
+          ".read": "auth != null",
+          ".write": "auth != null"
+        }
+      },
+      "inventory_transaction": {
+        "$transactionId": {
+          ".read": "auth != null && (root.child('user').child(auth.uid).child('role').val() == 'admin' || root.child('user').child(auth.uid).child('role').val() == 'cook')",
+          ".write": "auth != null && (root.child('user').child(auth.uid).child('role').val() == 'admin' || root.child('user').child(auth.uid).child('role').val() == 'cook')"
+        }
+      },
+      "inventory_item": {
+        "$itemId": {
+          ".read": "auth != null && (root.child('user').child(auth.uid).child('role').val() == 'admin' || root.child('user').child(auth.uid).child('role').val() == 'cook')",
+          ".write": "auth != null && (root.child('user').child(auth.uid).child('role').val() == 'admin' || root.child('user').child(auth.uid).child('role').val() == 'cook')"
+        }
+      },
+      "payroll": {
+        "$payrollId": {
+          ".read": "auth != null && root.child('user').child(auth.uid).child('role').val() == 'admin'",
+          ".write": "auth != null && root.child('user').child(auth.uid).child('role').val() == 'admin'"
+        }
+      },
+      "pending_users": {
+        "$pendingId": {
+          ".read": "auth != null && root.child('user').child(auth.uid).child('role').val() == 'admin'",
+          ".write": "auth != null"
+        }
+      },
+      "proof_of_delivery": {
+        "$proofId": {
+          ".read": "auth != null",
+          ".write": "auth != null && (root.child('user').child(auth.uid).child('role').val() == 'rider' || root.child('user').child(auth.uid).child('role').val() == 'admin')"
+        }
+      },
+      "restock_confirmation": {
+        "$confirmationId": {
+          ".read": "auth != null && (root.child('user').child(auth.uid).child('role').val() == 'admin' || root.child('user').child(auth.uid).child('role').val() == 'cook')",
+          ".write": "auth != null && (root.child('user').child(auth.uid).child('role').val() == 'admin' || root.child('user').child(auth.uid).child('role').val() == 'cook')"
+        }
+      },
+      "restock_confirmation_item": {
+        "$itemId": {
+          ".read": "auth != null && (root.child('user').child(auth.uid).child('role').val() == 'admin' || root.child('user').child(auth.uid).child('role').val() == 'cook')",
+          ".write": "auth != null && (root.child('user').child(auth.uid).child('role').val() == 'admin' || root.child('user').child(auth.uid).child('role').val() == 'cook')"
+        }
+      },
+      "return_refund_request": {
+        "$requestId": {
+          ".read": "auth != null",
+          ".write": "auth != null"
+        }
+      },
+      "rider_dashboard": {
+        "$dashboardId": {
+          ".read": "auth != null && (auth.uid == $dashboardId || root.child('user').child(auth.uid).child('role').val() == 'admin' || root.child('user').child(auth.uid).child('role').val() == 'rider')",
+          ".write": "auth != null && (root.child('user').child(auth.uid).child('role').val() == 'admin')"
+        }
+      },
+      "rider_history": {
+        "$historyId": {
+          ".read": "auth != null && (auth.uid == $historyId || root.child('user').child(auth.uid).child('role').val() == 'admin' || root.child('user').child(auth.uid).child('role').val() == 'rider')",
+          ".write": "auth != null && (root.child('user').child(auth.uid).child('role').val() == 'admin')"
+        }
+      },
+      "wallets": {
+        "$walletId": {
+          ".read": "auth != null && (auth.uid == $walletId || root.child('user').child(auth.uid).child('role').val() == 'admin')",
+          ".write": "auth != null && (auth.uid == $walletId || root.child('user').child(auth.uid).child('role').val() == 'admin')"
+        }
+      },
+      "wallet_transactions": {
+        "$transactionId": {
+          ".read": "auth != null",
+          ".write": "auth != null"
+        }
+      },
+      "verification_codes": {
+        "$codeId": {
+          ".read": "auth != null",
+          ".write": "auth != null",
+          ".indexOn": ["email", "code", "expires_at"]
+        }
+      },
+      "used_qr_code": {
+        "$qrId": {
+          ".read": "auth != null",
+          ".write": "auth != null"
+        }
+      },
+      "schedule": {
+        "$scheduleId": {
+          ".read": "auth != null",
+          ".write": "auth != null && (root.child('user').child(auth.uid).child('role').val() == 'admin' || root.child('user').child(auth.uid).child('role').val() == 'cook' || root.child('user').child(auth.uid).child('role').val() == 'waiter' || root.child('user').child(auth.uid).child('role').val() == 'cashier' || root.child('user').child(auth.uid).child('role').val() == 'rider')"
+        }
+      },
+      "tables": {
+        "$tableId": {
+          ".read": "auth != null",
+          ".write": "auth != null && (root.child('user').child(auth.uid).child('role').val() == 'admin' || root.child('user').child(auth.uid).child('role').val() == 'waiter')"
+        }
+      },
+      "delivery_photos": {
+        ".read": "auth != null",
+        ".write": "auth != null"
+      },
+      "profile_photos": {
+        "$uid": {
+          ".read": "auth != null",
+          ".write": "auth != null && auth.uid == $uid"
+        }
+      },
+      "promo": {
+        ".read": true,
+        ".write": "auth != null && root.child('user').child(auth.uid).child('role').val() == 'admin'",
+        "$promoId": {
+          ".read": true,
+          ".write": "auth != null && root.child('user').child(auth.uid).child('role').val() == 'admin'"
+        }
+      },
+      "discount": {
+        ".read": true,
+        ".write": "auth != null && root.child('user').child(auth.uid).child('role').val() == 'admin'",
+        "$discountId": {
+          ".read": true,
+          ".write": "auth != null && root.child('user').child(auth.uid).child('role').val() == 'admin'"
+        }
+      },
+      "system_settings": {
+        ".read": true,
+        ".write": "auth != null && root.child('user').child(auth.uid).child('role').val() == 'admin'",
+        "delivery": {
+          ".read": true,
+          ".write": "auth != null && root.child('user').child(auth.uid).child('role').val() == 'admin'"
+        }
+      },
+      "settings": {
+        ".read": true,
+        ".write": "auth != null && root.child('user').child(auth.uid).child('role').val() == 'admin'",
+        "delivery": {
+          ".read": true,
+          ".write": "auth != null && root.child('user').child(auth.uid).child('role').val() == 'admin'"
+        }
+      },
+      "delivery_settings": {
+        ".read": true,
+        ".write": "auth != null && root.child('user').child(auth.uid).child('role').val() == 'admin'"
+      },
+      "delivery_area_settings": {
+        ".read": true,
+        ".write": "auth != null && root.child('user').child(auth.uid).child('role').val() == 'admin'"
+      },
+      "user_delivery_addresses": {
+        "$uid": {
+          ".read": "auth != null && (auth.uid == $uid || root.child('user').child(auth.uid).child('role').val() == 'admin')",
+          ".write": "auth != null && (auth.uid == $uid || root.child('user').child(auth.uid).child('role').val() == 'admin')",
+          "$addressId": {
+            ".read": "auth != null && (auth.uid == $uid || root.child('user').child(auth.uid).child('role').val() == 'admin')",
+            ".write": "auth != null && (auth.uid == $uid || root.child('user').child(auth.uid).child('role').val() == 'admin')"
+          }
+        }
+      },
+      "shop_gcash_qr_code": {
+        ".read": "auth != null",
+        ".write": "auth != null && root.child('user').child(auth.uid).child('role').val() == 'admin'"
+      },
+      "user_verification_payment_receipt": {
+        "$uid": {
+          ".read": "auth != null && (auth.uid == $uid || root.child('user').child(auth.uid).child('role').val() == 'admin')",
+          ".write": "auth != null && (auth.uid == $uid || root.child('user').child(auth.uid).child('role').val() == 'admin')",
+          "$orderId": {
+            ".read": "auth != null && (auth.uid == $uid || root.child('user').child(auth.uid).child('role').val() == 'admin')",
+            ".write": "auth != null && (auth.uid == $uid || root.child('user').child(auth.uid).child('role').val() == 'admin')"
+          }
+        }
+      }
+    }
+  }
+
+
+

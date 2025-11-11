@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    
+    <!-- Hidden Cuisine App Colors - Matching Website -->
+    <color name="primary">#4CAF50</color>
+    <color name="primary_dark">#388E3C</color>
+    <color name="primary_light">#C8E6C9</color>
+    <color name="secondary">#FFC107</color>
+    <color name="accent">#2196F3</color>
+    
+    <!-- Background Colors -->
+    <color name="background_light">#FAFAFA</color>
+    <color name="background_gradient_start">#F5F5F5</color>
+    <color name="background_gradient_end">#E8F5E9</color>
+    <color name="surface">#FFFFFF</color>
+    <color name="surface_dark">#1E1E1E</color>
+    
+    <!-- Text Colors -->
+    <color name="text_primary">#212121</color>
+    <color name="text_secondary">#757575</color>
+    <color name="text_hint">#BDBDBD</color>
+    <color name="text_light">#FFFFFF</color>
+    
+    <!-- Status Colors -->
+    <color name="success">#4CAF50</color>
+    <color name="success_light">#C8E6C9</color>
+    <color name="warning">#FFC107</color>
+    <color name="warning_light">#FFF3E0</color>
+    <color name="error">#F44336</color>
+    <color name="info">#2196F3</color>
+    
+    <!-- Input Colors -->
+    <color name="input_background">#F8FAFC</color>
+    <color name="input_border">#E0E0E0</color>
+    <color name="input_focus">#4CAF50</color>
+    
+    <!-- Button Colors -->
+    <color name="button_primary_start">#4CAF50</color>
+    <color name="button_primary_end">#2196F3</color>
+    <color name="button_primary_hover_start">#388E3C</color>
+    <color name="button_primary_hover_end">#1976D2</color>
+    
+    <!-- Bottom Navigation -->
+    <color name="bottom_nav_color">#4CAF50</color>
+    <color name="bottom_nav_unselected">#757575</color>
+    
+    <!-- Card Colors -->
+    <color name="card_background">#FFFFFF</color>
+    <color name="card_shadow">#1A000000</color>
+    
+    <!-- Divider -->
+    <color name="divider">#BDBDBD</color>
+    <color name="divider_light">#E0E0E0</color>
+</resources>

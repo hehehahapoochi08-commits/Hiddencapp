@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="60dp"
+    android:height="80dp"
+    android:viewportWidth="60"
+    android:viewportHeight="80">
+    
+    <!-- Hand shape - simplified cartoon style -->
+    <path
+        android:fillColor="#FFDBAC"
+        android:strokeColor="#8B4513"
+        android:strokeWidth="2"
+        android:pathData="M30,10 Q25,15 20,20 L15,30 Q10,40 12,50 Q14,60 20,65 Q25,70 30,75 Q35,70 40,65 Q46,60 48,50 Q50,40 45,30 L40,20 Q35,15 30,10 Z" />
+    
+    <!-- Fingers -->
+    <path
+        android:fillColor="#FFDBAC"
+        android:strokeColor="#8B4513"
+        android:strokeWidth="2"
+        android:pathData="M15,30 L10,35 Q8,40 10,45 Q12,50 15,48 Z" />
+    
+    <path
+        android:fillColor="#FFDBAC"
+        android:strokeColor="#8B4513"
+        android:strokeWidth="2"
+        android:pathData="M20,25 L15,30 Q13,35 15,40 Q17,45 20,43 Z" />
+    
+    <path
+        android:fillColor="#FFDBAC"
+        android:strokeColor="#8B4513"
+        android:strokeWidth="2"
+        android:pathData="M25,20 L20,25 Q18,30 20,35 Q22,40 25,38 Z" />
+    
+    <path
+        android:fillColor="#FFDBAC"
+        android:strokeColor="#8B4513"
+        android:strokeWidth="2"
+        android:pathData="M35,20 L40,25 Q42,30 40,35 Q38,40 35,38 Z" />
+</vector>
+
+
